@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa"; 
 import { HiChevronRight } from "react-icons/hi"; 
-// Import Logo
 import footerLogo from '../assets/logo2.png'; 
 
 const Footer = () => {
@@ -9,8 +8,24 @@ const Footer = () => {
   const col2 = ['About', 'Support', 'Education Discount', 'Family Plan', 'For Developers', 'Gift Cards', 'Redeem Card or Code', 'Setapp Reviews', 'Affiliate Program', 'Mac Developer Survey 2023'];
   const col3 = ['Getting started with Setapp', 'Remote access to other Mac', 'Fix macOS Ventura problems', 'Best productivity apps', 'Best YouTube downloaders', 'Uninstall apps'];
 
+  // --- STATE FOR DROPDOWN ---
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const [selectedLang, setSelectedLang] = useState({ code: 'us', name: 'English' });
+
+  const languages = [
+    { code: 'us', name: 'English' },
+    { code: 'de', name: 'Deutsch' },
+    { code: 'fr', name: 'Français' },
+    { code: 'es', name: 'Español' },
+    { code: 'pt', name: 'Português' }
+  ];
+
+  const handleLangSelect = (lang) => {
+    setSelectedLang(lang);
+    setIsLangOpen(false);
+  };
+
   return (
-   
     <footer className="bg-[#26262B] pt-20 pb-10 px-6 text-[#858588] text-[14px] font-sans border-t border-white/5">
       
       {/* --- Main Content Grid --- */}
@@ -25,7 +40,7 @@ const Footer = () => {
 
           <p className="mb-6 text-[#9A9A9E] text-sm font-medium">Updates from our team, written with love ❤️</p>
           
-          
+          {/* Search Bar */}
           <div className="flex items-center bg-[#36373B] rounded-lg overflow-hidden mb-8 h-[48px] max-w-[280px]">
             <input 
               type="email" 
@@ -52,7 +67,7 @@ const Footer = () => {
             ))}
           </ul>
         </div>
-        
+     
         {/* Column 3 */}
         <div className="md:col-span-3">
           <ul className="space-y-3">
@@ -94,12 +109,45 @@ const Footer = () => {
                 ))}
             </div>
             
-            {/* Language Selector */}
-            <div className="flex items-center gap-2 cursor-pointer hover:text-white ml-2 text-[#9A9A9E]">
-                <img src="https://flagcdn.com/w20/us.png" alt="US" className="w-5 rounded-sm" />
-                <span className="text-sm">English</span>
-                <svg className="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+            {/* --- LANGUAGE DROPDOWN (UPDATED) --- */}
+            <div className="relative">
+              <button 
+                onClick={() => setIsLangOpen(!isLangOpen)}
+                className="flex items-center gap-2 cursor-pointer hover:text-white ml-2 text-[#9A9A9E] focus:outline-none"
+              >
+                  <img 
+                    src={`https://flagcdn.com/w20/${selectedLang.code}.png`} 
+                    alt={selectedLang.name} 
+                    className="w-5 rounded-sm" 
+                  />
+                  <span className="text-sm">{selectedLang.name}</span>
+                  {/* Rotating Chevron */}
+                  <svg className={`w-3 h-3 ml-1 transition-transform duration-200 ${isLangOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+              </button>
+
+              {/* Dropdown Menu (Opens Upwards because it's footer) */}
+              {isLangOpen && (
+                <div className="absolute bottom-full mb-3 right-0 w-36 bg-[#3F4146] border border-gray-600 rounded-lg shadow-xl py-2 z-50">
+                  {languages.map((lang) => (
+                    <div 
+                      key={lang.code}
+                      onClick={() => handleLangSelect(lang)}
+                      className="flex items-center gap-3 px-4 py-2 hover:bg-[#555] cursor-pointer transition-colors"
+                    >
+                      <img
+                        src={`https://flagcdn.com/w20/${lang.code}.png`}
+                        alt={lang.name}
+                        className="w-5 rounded-sm"
+                      />
+                      <span className="text-sm text-gray-200">{lang.name}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
+            
         </div>
 
       </div>
